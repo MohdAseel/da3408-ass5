@@ -1,0 +1,2 @@
+# keep LF endings on every checkout so run_all.sh works on Linux
+* text=auto eol=lf

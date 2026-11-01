@@ -1,0 +1,1656 @@
+{
+  "machine": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "physical_cores": 10,
+    "logical_cpus": 20,
+    "ram_gb": 7.6,
+    "os": "Ubuntu 26.04.1 LTS, kernel 6.18.54.1-microsoft-standard-WSL2",
+    "python": "3.14.4"
+  },
+  "baseline_v1_1_worker": {
+    "config": {
+      "workers": 1,
+      "batch": 1,
+      "duration": 4,
+      "repeats": 5,
+      "clients": 1,
+      "server_cpus": [
+        0,
+        2
+      ],
+      "client_cpus": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "model": "data/eta_v1.joblib"
+    },
+    "median": [
+      {
+        "concurrency": 1,
+        "rps": 431.5,
+        "p50_ms": 2.3,
+        "p95_ms": 2.9,
+        "p99_ms": 3.6,
+        "requests": [
+          1790,
+          1726,
+          1770,
+          1671,
+          1516
+        ],
+        "errors": 0,
+        "rps_range": [
+          379.0,
+          447.5
+        ],
+        "p95_range": [
+          2.8,
+          3.9
+        ]
+      },
+      {
+        "concurrency": 2,
+        "rps": 489.2,
+        "p50_ms": 3.9,
+        "p95_ms": 5.7,
+        "p99_ms": 6.7,
+        "requests": [
+          1971,
+          1957,
+          1976,
+          1938,
+          1922
+        ],
+        "errors": 0,
+        "rps_range": [
+          480.5,
+          494.0
+        ],
+        "p95_range": [
+          5.6,
+          5.9
+        ]
+      },
+      {
+        "concurrency": 4,
+        "rps": 485.0,
+        "p50_ms": 7.8,
+        "p95_ms": 12.5,
+        "p99_ms": 16.2,
+        "requests": [
+          1940,
+          1957,
+          1903,
+          1993,
+          1608
+        ],
+        "errors": 0,
+        "rps_range": [
+          402.0,
+          498.2
+        ],
+        "p95_range": [
+          12.3,
+          14.6
+        ]
+      },
+      {
+        "concurrency": 8,
+        "rps": 491.0,
+        "p50_ms": 15.5,
+        "p95_ms": 24.6,
+        "p99_ms": 31.6,
+        "requests": [
+          1964,
+          1989,
+          1470,
+          2013,
+          1561
+        ],
+        "errors": 0,
+        "rps_range": [
+          367.5,
+          503.2
+        ],
+        "p95_range": [
+          24.4,
+          34.7
+        ]
+      },
+      {
+        "concurrency": 16,
+        "rps": 486.8,
+        "p50_ms": 31.5,
+        "p95_ms": 47.4,
+        "p99_ms": 63.5,
+        "requests": [
+          1994,
+          2050,
+          1947,
+          1910,
+          1622
+        ],
+        "errors": 0,
+        "rps_range": [
+          405.5,
+          512.5
+        ],
+        "p95_range": [
+          45.3,
+          54.7
+        ]
+      }
+    ],
+    "runs": [
+      [
+        {
+          "concurrency": 1,
+          "requests": 1790,
+          "rps": 447.5,
+          "p50_ms": 2.2,
+          "p95_ms": 2.8,
+          "p99_ms": 3.6,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1790
+          }
+        },
+        {
+          "concurrency": 2,
+          "requests": 1971,
+          "rps": 492.8,
+          "p50_ms": 3.8,
+          "p95_ms": 5.7,
+          "p99_ms": 6.8,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1971
+          }
+        },
+        {
+          "concurrency": 4,
+          "requests": 1940,
+          "rps": 485.0,
+          "p50_ms": 7.8,
+          "p95_ms": 12.3,
+          "p99_ms": 15.9,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1940
+          }
+        },
+        {
+          "concurrency": 8,
+          "requests": 1964,
+          "rps": 491.0,
+          "p50_ms": 15.5,
+          "p95_ms": 24.5,
+          "p99_ms": 31.6,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1964
+          }
+        },
+        {
+          "concurrency": 16,
+          "requests": 1994,
+          "rps": 498.5,
+          "p50_ms": 31.1,
+          "p95_ms": 46.7,
+          "p99_ms": 60.8,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1994
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 1,
+          "requests": 1726,
+          "rps": 431.5,
+          "p50_ms": 2.3,
+          "p95_ms": 2.9,
+          "p99_ms": 3.4,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1726
+          }
+        },
+        {
+          "concurrency": 2,
+          "requests": 1957,
+          "rps": 489.2,
+          "p50_ms": 3.9,
+          "p95_ms": 5.8,
+          "p99_ms": 6.7,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1957
+          }
+        },
+        {
+          "concurrency": 4,
+          "requests": 1957,
+          "rps": 489.2,
+          "p50_ms": 7.7,
+          "p95_ms": 12.5,
+          "p99_ms": 15.6,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1957
+          }
+        },
+        {
+          "concurrency": 8,
+          "requests": 1989,
+          "rps": 497.2,
+          "p50_ms": 15.5,
+          "p95_ms": 24.6,
+          "p99_ms": 31.4,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1989
+          }
+        },
+        {
+          "concurrency": 16,
+          "requests": 2050,
+          "rps": 512.5,
+          "p50_ms": 30.1,
+          "p95_ms": 45.3,
+          "p99_ms": 54.8,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 2050
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 1,
+          "requests": 1770,
+          "rps": 442.5,
+          "p50_ms": 2.2,
+          "p95_ms": 2.8,
+          "p99_ms": 3.6,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1770
+          }
+        },
+        {
+          "concurrency": 2,
+          "requests": 1976,
+          "rps": 494.0,
+          "p50_ms": 3.8,
+          "p95_ms": 5.6,
+          "p99_ms": 6.5,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1976
+          }
+        },
+        {
+          "concurrency": 4,
+          "requests": 1903,
+          "rps": 475.8,
+          "p50_ms": 7.8,
+          "p95_ms": 13.1,
+          "p99_ms": 19.1,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1903
+          }
+        },
+        {
+          "concurrency": 8,
+          "requests": 1470,
+          "rps": 367.5,
+          "p50_ms": 21.1,
+          "p95_ms": 34.7,
+          "p99_ms": 43.6,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1470
+          }
+        },
+        {
+          "concurrency": 16,
+          "requests": 1947,
+          "rps": 486.8,
+          "p50_ms": 31.5,
+          "p95_ms": 47.4,
+          "p99_ms": 65.4,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1947
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 1,
+          "requests": 1671,
+          "rps": 417.8,
+          "p50_ms": 2.3,
+          "p95_ms": 3.0,
+          "p99_ms": 3.7,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1671
+          }
+        },
+        {
+          "concurrency": 2,
+          "requests": 1938,
+          "rps": 484.5,
+          "p50_ms": 3.9,
+          "p95_ms": 5.7,
+          "p99_ms": 6.6,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1938
+          }
+        },
+        {
+          "concurrency": 4,
+          "requests": 1993,
+          "rps": 498.2,
+          "p50_ms": 7.6,
+          "p95_ms": 12.5,
+          "p99_ms": 16.2,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1993
+          }
+        },
+        {
+          "concurrency": 8,
+          "requests": 2013,
+          "rps": 503.2,
+          "p50_ms": 15.2,
+          "p95_ms": 24.4,
+          "p99_ms": 30.6,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 2013
+          }
+        },
+        {
+          "concurrency": 16,
+          "requests": 1910,
+          "rps": 477.5,
+          "p50_ms": 32.4,
+          "p95_ms": 48.8,
+          "p99_ms": 63.5,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1910
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 1,
+          "requests": 1516,
+          "rps": 379.0,
+          "p50_ms": 2.4,
+          "p95_ms": 3.9,
+          "p99_ms": 5.2,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1516
+          }
+        },
+        {
+          "concurrency": 2,
+          "requests": 1922,
+          "rps": 480.5,
+          "p50_ms": 3.9,
+          "p95_ms": 5.9,
+          "p99_ms": 8.1,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1922
+          }
+        },
+        {
+          "concurrency": 4,
+          "requests": 1608,
+          "rps": 402.0,
+          "p50_ms": 9.4,
+          "p95_ms": 14.6,
+          "p99_ms": 18.0,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1608
+          }
+        },
+        {
+          "concurrency": 8,
+          "requests": 1561,
+          "rps": 390.2,
+          "p50_ms": 19.9,
+          "p95_ms": 30.2,
+          "p99_ms": 40.4,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1561
+          }
+        },
+        {
+          "concurrency": 16,
+          "requests": 1622,
+          "rps": 405.5,
+          "p50_ms": 38.7,
+          "p95_ms": 54.7,
+          "p99_ms": 77.2,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1622
+          }
+        }
+      ]
+    ]
+  },
+  "baseline_v1_1_worker_high_concurrency": {
+    "config": {
+      "workers": 1,
+      "batch": 1,
+      "duration": 4,
+      "repeats": 5,
+      "clients": 1,
+      "server_cpus": [
+        0,
+        2
+      ],
+      "client_cpus": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "model": "data/eta_v1.joblib"
+    },
+    "median": [
+      {
+        "concurrency": 24,
+        "rps": 476.2,
+        "p50_ms": 49.1,
+        "p95_ms": 70.0,
+        "p99_ms": 79.6,
+        "requests": [
+          1539,
+          1813,
+          1930,
+          1905,
+          2028
+        ],
+        "errors": 0,
+        "rps_range": [
+          384.8,
+          507.0
+        ],
+        "p95_range": [
+          65.6,
+          95.2
+        ]
+      },
+      {
+        "concurrency": 32,
+        "rps": 488.8,
+        "p50_ms": 63.6,
+        "p95_ms": 92.8,
+        "p99_ms": 112.0,
+        "requests": [
+          1766,
+          1855,
+          1956,
+          1955,
+          2029
+        ],
+        "errors": 0,
+        "rps_range": [
+          441.5,
+          507.2
+        ],
+        "p95_range": [
+          85.6,
+          107.2
+        ]
+      }
+    ],
+    "runs": [
+      [
+        {
+          "concurrency": 24,
+          "requests": 1539,
+          "rps": 384.8,
+          "p50_ms": 60.1,
+          "p95_ms": 95.2,
+          "p99_ms": 127.2,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1539
+          }
+        },
+        {
+          "concurrency": 32,
+          "requests": 1766,
+          "rps": 441.5,
+          "p50_ms": 69.8,
+          "p95_ms": 107.2,
+          "p99_ms": 123.6,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1766
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 24,
+          "requests": 1813,
+          "rps": 453.2,
+          "p50_ms": 51.6,
+          "p95_ms": 73.2,
+          "p99_ms": 91.6,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1813
+          }
+        },
+        {
+          "concurrency": 32,
+          "requests": 1855,
+          "rps": 463.8,
+          "p50_ms": 66.7,
+          "p95_ms": 97.2,
+          "p99_ms": 112.0,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1855
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 24,
+          "requests": 1930,
+          "rps": 482.5,
+          "p50_ms": 48.0,
+          "p95_ms": 68.6,
+          "p99_ms": 79.6,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1930
+          }
+        },
+        {
+          "concurrency": 32,
+          "requests": 1956,
+          "rps": 489.0,
+          "p50_ms": 63.6,
+          "p95_ms": 90.8,
+          "p99_ms": 119.8,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1956
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 24,
+          "requests": 1905,
+          "rps": 476.2,
+          "p50_ms": 49.1,
+          "p95_ms": 70.0,
+          "p99_ms": 79.3,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1905
+          }
+        },
+        {
+          "concurrency": 32,
+          "requests": 1955,
+          "rps": 488.8,
+          "p50_ms": 63.1,
+          "p95_ms": 92.8,
+          "p99_ms": 110.1,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1955
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 24,
+          "requests": 2028,
+          "rps": 507.0,
+          "p50_ms": 46.1,
+          "p95_ms": 65.6,
+          "p99_ms": 75.8,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 2028
+          }
+        },
+        {
+          "concurrency": 32,
+          "requests": 2029,
+          "rps": 507.2,
+          "p50_ms": 62.7,
+          "p95_ms": 85.6,
+          "p99_ms": 97.5,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 2029
+          }
+        }
+      ]
+    ]
+  },
+  "batch1_c1": {
+    "config": {
+      "workers": 1,
+      "batch": 1,
+      "duration": 4,
+      "repeats": 5,
+      "clients": 1,
+      "server_cpus": [
+        0,
+        2
+      ],
+      "client_cpus": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "model": "data/eta_v1.joblib"
+    },
+    "median": [
+      {
+        "concurrency": 1,
+        "rps": 441.0,
+        "p50_ms": 2.2,
+        "p95_ms": 2.8,
+        "p99_ms": 3.3,
+        "requests": [
+          1749,
+          1766,
+          1757,
+          1764,
+          1810
+        ],
+        "errors": 0,
+        "rps_range": [
+          437.2,
+          452.5
+        ],
+        "p95_range": [
+          2.7,
+          2.9
+        ]
+      }
+    ],
+    "runs": [
+      [
+        {
+          "concurrency": 1,
+          "requests": 1749,
+          "rps": 437.2,
+          "p50_ms": 2.2,
+          "p95_ms": 2.9,
+          "p99_ms": 3.4,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1749
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 1,
+          "requests": 1766,
+          "rps": 441.5,
+          "p50_ms": 2.2,
+          "p95_ms": 2.7,
+          "p99_ms": 3.3,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1766
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 1,
+          "requests": 1757,
+          "rps": 439.2,
+          "p50_ms": 2.2,
+          "p95_ms": 2.8,
+          "p99_ms": 3.3,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1757
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 1,
+          "requests": 1764,
+          "rps": 441.0,
+          "p50_ms": 2.2,
+          "p95_ms": 2.8,
+          "p99_ms": 3.2,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1764
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 1,
+          "requests": 1810,
+          "rps": 452.5,
+          "p50_ms": 2.2,
+          "p95_ms": 2.7,
+          "p99_ms": 3.1,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1810
+          }
+        }
+      ]
+    ]
+  },
+  "batch100_c1": {
+    "config": {
+      "workers": 1,
+      "batch": 100,
+      "duration": 4,
+      "repeats": 5,
+      "clients": 1,
+      "server_cpus": [
+        0,
+        2
+      ],
+      "client_cpus": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "model": "data/eta_v1.joblib"
+    },
+    "median": [
+      {
+        "concurrency": 1,
+        "rps": 354.0,
+        "p50_ms": 2.8,
+        "p95_ms": 3.4,
+        "p99_ms": 4.0,
+        "requests": [
+          1406,
+          1416,
+          1400,
+          1420,
+          1442
+        ],
+        "errors": 0,
+        "rps_range": [
+          350.0,
+          360.5
+        ],
+        "p95_range": [
+          3.3,
+          3.5
+        ]
+      }
+    ],
+    "runs": [
+      [
+        {
+          "concurrency": 1,
+          "requests": 1406,
+          "rps": 351.5,
+          "p50_ms": 2.8,
+          "p95_ms": 3.4,
+          "p99_ms": 4.0,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1406
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 1,
+          "requests": 1416,
+          "rps": 354.0,
+          "p50_ms": 2.8,
+          "p95_ms": 3.4,
+          "p99_ms": 3.9,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1416
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 1,
+          "requests": 1400,
+          "rps": 350.0,
+          "p50_ms": 2.8,
+          "p95_ms": 3.5,
+          "p99_ms": 4.0,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1400
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 1,
+          "requests": 1420,
+          "rps": 355.0,
+          "p50_ms": 2.8,
+          "p95_ms": 3.4,
+          "p99_ms": 4.4,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1420
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 1,
+          "requests": 1442,
+          "rps": 360.5,
+          "p50_ms": 2.7,
+          "p95_ms": 3.3,
+          "p99_ms": 3.9,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1442
+          }
+        }
+      ]
+    ]
+  },
+  "change_2_workers": {
+    "config": {
+      "workers": 2,
+      "batch": 1,
+      "duration": 4,
+      "repeats": 5,
+      "clients": 1,
+      "server_cpus": [
+        0,
+        2
+      ],
+      "client_cpus": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "model": "data/eta_v1.joblib"
+    },
+    "median": [
+      {
+        "concurrency": 1,
+        "rps": 426.5,
+        "p50_ms": 2.3,
+        "p95_ms": 2.8,
+        "p99_ms": 3.4,
+        "requests": [
+          1834,
+          1708,
+          1593,
+          1706,
+          1533
+        ],
+        "errors": 0,
+        "rps_range": [
+          383.2,
+          458.5
+        ],
+        "p95_range": [
+          2.7,
+          3.1
+        ]
+      },
+      {
+        "concurrency": 2,
+        "rps": 664.0,
+        "p50_ms": 2.9,
+        "p95_ms": 4.1,
+        "p99_ms": 4.9,
+        "requests": [
+          2806,
+          2681,
+          1896,
+          2656,
+          2529
+        ],
+        "errors": 0,
+        "rps_range": [
+          474.0,
+          701.5
+        ],
+        "p95_range": [
+          3.5,
+          5.8
+        ]
+      },
+      {
+        "concurrency": 4,
+        "rps": 747.5,
+        "p50_ms": 5.0,
+        "p95_ms": 8.1,
+        "p99_ms": 10.0,
+        "requests": [
+          2681,
+          3077,
+          3056,
+          2990,
+          2927
+        ],
+        "errors": 0,
+        "rps_range": [
+          670.2,
+          769.2
+        ],
+        "p95_range": [
+          7.7,
+          12.2
+        ]
+      },
+      {
+        "concurrency": 8,
+        "rps": 897.5,
+        "p50_ms": 8.4,
+        "p95_ms": 13.6,
+        "p99_ms": 17.9,
+        "requests": [
+          3169,
+          3677,
+          3695,
+          3499,
+          3590
+        ],
+        "errors": 0,
+        "rps_range": [
+          792.2,
+          923.8
+        ],
+        "p95_range": [
+          12.4,
+          16.2
+        ]
+      },
+      {
+        "concurrency": 16,
+        "rps": 946.2,
+        "p50_ms": 16.2,
+        "p95_ms": 25.6,
+        "p99_ms": 32.7,
+        "requests": [
+          3348,
+          3802,
+          3785,
+          3587,
+          3933
+        ],
+        "errors": 0,
+        "rps_range": [
+          837.0,
+          983.2
+        ],
+        "p95_range": [
+          23.8,
+          29.9
+        ]
+      }
+    ],
+    "runs": [
+      [
+        {
+          "concurrency": 1,
+          "requests": 1834,
+          "rps": 458.5,
+          "p50_ms": 2.1,
+          "p95_ms": 2.7,
+          "p99_ms": 3.4,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1834
+          }
+        },
+        {
+          "concurrency": 2,
+          "requests": 2806,
+          "rps": 701.5,
+          "p50_ms": 2.8,
+          "p95_ms": 3.5,
+          "p99_ms": 4.1,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 2806
+          }
+        },
+        {
+          "concurrency": 4,
+          "requests": 2681,
+          "rps": 670.2,
+          "p50_ms": 5.4,
+          "p95_ms": 12.2,
+          "p99_ms": 18.0,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 2681
+          }
+        },
+        {
+          "concurrency": 8,
+          "requests": 3169,
+          "rps": 792.2,
+          "p50_ms": 9.4,
+          "p95_ms": 16.2,
+          "p99_ms": 20.8,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 3169
+          }
+        },
+        {
+          "concurrency": 16,
+          "requests": 3348,
+          "rps": 837.0,
+          "p50_ms": 18.0,
+          "p95_ms": 29.9,
+          "p99_ms": 42.9,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 3348
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 1,
+          "requests": 1708,
+          "rps": 427.0,
+          "p50_ms": 2.3,
+          "p95_ms": 2.8,
+          "p99_ms": 3.4,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1708
+          }
+        },
+        {
+          "concurrency": 2,
+          "requests": 2681,
+          "rps": 670.2,
+          "p50_ms": 2.8,
+          "p95_ms": 4.1,
+          "p99_ms": 4.9,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 2681
+          }
+        },
+        {
+          "concurrency": 4,
+          "requests": 3077,
+          "rps": 769.2,
+          "p50_ms": 4.9,
+          "p95_ms": 7.7,
+          "p99_ms": 9.4,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 3077
+          }
+        },
+        {
+          "concurrency": 8,
+          "requests": 3677,
+          "rps": 919.2,
+          "p50_ms": 8.2,
+          "p95_ms": 12.9,
+          "p99_ms": 15.9,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 3677
+          }
+        },
+        {
+          "concurrency": 16,
+          "requests": 3802,
+          "rps": 950.5,
+          "p50_ms": 16.2,
+          "p95_ms": 25.0,
+          "p99_ms": 30.2,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 3802
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 1,
+          "requests": 1593,
+          "rps": 398.2,
+          "p50_ms": 2.4,
+          "p95_ms": 3.1,
+          "p99_ms": 3.7,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1593
+          }
+        },
+        {
+          "concurrency": 2,
+          "requests": 1896,
+          "rps": 474.0,
+          "p50_ms": 4.0,
+          "p95_ms": 5.8,
+          "p99_ms": 7.0,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1896
+          }
+        },
+        {
+          "concurrency": 4,
+          "requests": 3056,
+          "rps": 764.0,
+          "p50_ms": 5.0,
+          "p95_ms": 7.9,
+          "p99_ms": 9.5,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 3056
+          }
+        },
+        {
+          "concurrency": 8,
+          "requests": 3695,
+          "rps": 923.8,
+          "p50_ms": 8.2,
+          "p95_ms": 12.4,
+          "p99_ms": 15.4,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 3695
+          }
+        },
+        {
+          "concurrency": 16,
+          "requests": 3785,
+          "rps": 946.2,
+          "p50_ms": 16.2,
+          "p95_ms": 25.6,
+          "p99_ms": 34.4,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 3785
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 1,
+          "requests": 1706,
+          "rps": 426.5,
+          "p50_ms": 2.3,
+          "p95_ms": 2.7,
+          "p99_ms": 3.1,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1706
+          }
+        },
+        {
+          "concurrency": 2,
+          "requests": 2656,
+          "rps": 664.0,
+          "p50_ms": 2.9,
+          "p95_ms": 4.0,
+          "p99_ms": 4.8,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 2656
+          }
+        },
+        {
+          "concurrency": 4,
+          "requests": 2990,
+          "rps": 747.5,
+          "p50_ms": 5.0,
+          "p95_ms": 8.1,
+          "p99_ms": 10.0,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 2990
+          }
+        },
+        {
+          "concurrency": 8,
+          "requests": 3499,
+          "rps": 874.8,
+          "p50_ms": 8.8,
+          "p95_ms": 13.6,
+          "p99_ms": 17.9,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 3499
+          }
+        },
+        {
+          "concurrency": 16,
+          "requests": 3587,
+          "rps": 896.8,
+          "p50_ms": 17.4,
+          "p95_ms": 26.8,
+          "p99_ms": 32.7,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 3587
+          }
+        }
+      ],
+      [
+        {
+          "concurrency": 1,
+          "requests": 1533,
+          "rps": 383.2,
+          "p50_ms": 2.5,
+          "p95_ms": 3.0,
+          "p99_ms": 3.7,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 1533
+          }
+        },
+        {
+          "concurrency": 2,
+          "requests": 2529,
+          "rps": 632.2,
+          "p50_ms": 3.0,
+          "p95_ms": 4.3,
+          "p99_ms": 5.2,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 2529
+          }
+        },
+        {
+          "concurrency": 4,
+          "requests": 2927,
+          "rps": 731.8,
+          "p50_ms": 5.2,
+          "p95_ms": 9.6,
+          "p99_ms": 12.1,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 2927
+          }
+        },
+        {
+          "concurrency": 8,
+          "requests": 3590,
+          "rps": 897.5,
+          "p50_ms": 8.4,
+          "p95_ms": 14.5,
+          "p99_ms": 18.3,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 3590
+          }
+        },
+        {
+          "concurrency": 16,
+          "requests": 3933,
+          "rps": 983.2,
+          "p50_ms": 15.7,
+          "p95_ms": 23.8,
+          "p99_ms": 30.4,
+          "errors": 0,
+          "replicas": 1,
+          "versions": {
+            "v1": 3933
+          }
+        }
+      ]
+    ]
+  },
+  "client_check_two_clients_1_worker": {
+    "config": {
+      "workers": 1,
+      "batch": 1,
+      "duration": 4,
+      "repeats": 5,
+      "clients": 2,
+      "server_cpus": [
+        0,
+        2
+      ],
+      "client_cpus": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "model": "data/eta_v1.joblib"
+    },
+    "median": [
+      {
+        "concurrency": 16,
+        "rps": 504.3,
+        "p50_ms": 31.4,
+        "p95_ms": 47.9,
+        "p99_ms": 56.1,
+        "requests": [
+          1965,
+          2017,
+          2016,
+          2022,
+          2042
+        ],
+        "errors": 0,
+        "rps_range": [
+          491.2,
+          510.6
+        ],
+        "p95_range": [
+          46.3,
+          50.0
+        ]
+      }
+    ],
+    "runs": [
+      [
+        {
+          "concurrency": 16,
+          "requests": 1965,
+          "rps": 491.2,
+          "p50_ms": 32.1,
+          "p95_ms": 49.2,
+          "p99_ms": 56.1,
+          "errors": 0,
+          "per_client_rps": [
+            249.0,
+            242.2
+          ]
+        }
+      ],
+      [
+        {
+          "concurrency": 16,
+          "requests": 2017,
+          "rps": 504.3,
+          "p50_ms": 31.1,
+          "p95_ms": 46.3,
+          "p99_ms": 55.7,
+          "errors": 0,
+          "per_client_rps": [
+            250.5,
+            253.8
+          ]
+        }
+      ],
+      [
+        {
+          "concurrency": 16,
+          "requests": 2016,
+          "rps": 504.0,
+          "p50_ms": 31.4,
+          "p95_ms": 47.9,
+          "p99_ms": 56.5,
+          "errors": 0,
+          "per_client_rps": [
+            253.5,
+            250.5
+          ]
+        }
+      ],
+      [
+        {
+          "concurrency": 16,
+          "requests": 2022,
+          "rps": 505.6,
+          "p50_ms": 31.4,
+          "p95_ms": 50.0,
+          "p99_ms": 59.7,
+          "errors": 0,
+          "per_client_rps": [
+            248.8,
+            256.8
+          ]
+        }
+      ],
+      [
+        {
+          "concurrency": 16,
+          "requests": 2042,
+          "rps": 510.6,
+          "p50_ms": 30.8,
+          "p95_ms": 47.7,
+          "p99_ms": 54.0,
+          "errors": 0,
+          "per_client_rps": [
+            256.8,
+            253.8
+          ]
+        }
+      ]
+    ]
+  },
+  "client_check_two_clients_2_workers": {
+    "config": {
+      "workers": 2,
+      "batch": 1,
+      "duration": 4,
+      "repeats": 5,
+      "clients": 2,
+      "server_cpus": [
+        0,
+        2
+      ],
+      "client_cpus": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "model": "data/eta_v1.joblib"
+    },
+    "median": [
+      {
+        "concurrency": 16,
+        "rps": 976.8,
+        "p50_ms": 15.6,
+        "p95_ms": 26.5,
+        "p99_ms": 35.2,
+        "requests": [
+          3961,
+          3907,
+          3867,
+          3993,
+          3819
+        ],
+        "errors": 0,
+        "rps_range": [
+          954.8,
+          998.2
+        ],
+        "p95_range": [
+          25.6,
+          27.1
+        ]
+      }
+    ],
+    "runs": [
+      [
+        {
+          "concurrency": 16,
+          "requests": 3961,
+          "rps": 990.2,
+          "p50_ms": 15.4,
+          "p95_ms": 27.1,
+          "p99_ms": 36.1,
+          "errors": 0,
+          "per_client_rps": [
+            504.2,
+            486.0
+          ]
+        }
+      ],
+      [
+        {
+          "concurrency": 16,
+          "requests": 3907,
+          "rps": 976.8,
+          "p50_ms": 15.6,
+          "p95_ms": 25.6,
+          "p99_ms": 32.6,
+          "errors": 0,
+          "per_client_rps": [
+            487.0,
+            489.8
+          ]
+        }
+      ],
+      [
+        {
+          "concurrency": 16,
+          "requests": 3867,
+          "rps": 966.7,
+          "p50_ms": 16.0,
+          "p95_ms": 26.5,
+          "p99_ms": 36.9,
+          "errors": 0,
+          "per_client_rps": [
+            475.2,
+            491.5
+          ]
+        }
+      ],
+      [
+        {
+          "concurrency": 16,
+          "requests": 3993,
+          "rps": 998.2,
+          "p50_ms": 16.2,
+          "p95_ms": 26.8,
+          "p99_ms": 33.2,
+          "errors": 0,
+          "per_client_rps": [
+            471.0,
+            527.2
+          ]
+        }
+      ],
+      [
+        {
+          "concurrency": 16,
+          "requests": 3819,
+          "rps": 954.8,
+          "p50_ms": 15.6,
+          "p95_ms": 25.9,
+          "p99_ms": 35.2,
+          "errors": 0,
+          "per_client_rps": [
+            479.8,
+            475.0
+          ]
+        }
+      ]
+    ]
+  }
+}

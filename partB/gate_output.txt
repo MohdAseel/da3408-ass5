@@ -1,0 +1,83 @@
+### python partB/eta_mlflow.py gate   (default thresholds)
+thresholds:
+  min_rel_gain: 0.03
+  max_p95_ms: 10.0
+  max_slice_regression: 0.05
+prod_version: 1
+candidate_version: 2
+prod:
+  mae: 11.9553
+  mae_rush: 19.6799
+  mae_rain: 11.6227
+  p95_ms: 2.1596
+  n_rows: 2000
+  n_rush: 571
+  n_rain: 994
+candidate:
+  mae: 6.1049
+  mae_rush: 8.5795
+  mae_rain: 6.2853
+  p95_ms: 2.3007
+  n_rows: 2000
+  n_rush: 571
+  n_rain: 994
+criteria:
+  mae_rel_gain:
+    value: 0.4894
+    threshold: 0.03
+    pass: True
+  p95_ms:
+    value: 2.3007
+    threshold: 10.0
+    pass: True
+  rush_slice_rel_regression:
+    value: -0.564
+    threshold: 0.05
+    pass: True
+  rain_slice_rel_regression:
+    value: -0.4592
+    threshold: 0.05
+    pass: True
+promote: True
+
+### python partB/eta_mlflow.py gate --min-rel-gain 0.60
+thresholds:
+  min_rel_gain: 0.6
+  max_p95_ms: 10.0
+  max_slice_regression: 0.05
+prod_version: 1
+candidate_version: 2
+prod:
+  mae: 11.9553
+  mae_rush: 19.6799
+  mae_rain: 11.6227
+  p95_ms: 2.2965
+  n_rows: 2000
+  n_rush: 571
+  n_rain: 994
+candidate:
+  mae: 6.1049
+  mae_rush: 8.5795
+  mae_rain: 6.2853
+  p95_ms: 2.2114
+  n_rows: 2000
+  n_rush: 571
+  n_rain: 994
+criteria:
+  mae_rel_gain:
+    value: 0.4894
+    threshold: 0.6
+    pass: False
+  p95_ms:
+    value: 2.2114
+    threshold: 10.0
+    pass: True
+  rush_slice_rel_regression:
+    value: -0.564
+    threshold: 0.05
+    pass: True
+  rain_slice_rel_regression:
+    value: -0.4592
+    threshold: 0.05
+    pass: True
+promote: False

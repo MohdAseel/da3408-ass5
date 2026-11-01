@@ -1,0 +1,19 @@
+### python partB/eta_mlflow.py shadow
+# prod (models:/eta-model@prod) on :5101, candidate (models:/eta-model@candidate) on :5102, both 'mlflow models serve --env-manager local'
+# 200 rows of data/eta_fresh.csv, one row per request, same rows to both servers
+n_requests_each: 200
+prod_versions: ['v1']
+cand_versions: ['v2']
+mean_abs_diff_min: 9.4845
+pct_diff_gt_10min: 35.0
+max_abs_diff_min: 51.7
+prod_p50_ms: 4.5308
+prod_p95_ms: 5.8377
+cand_p50_ms: 4.413
+cand_p95_ms: 5.6552
+
+### python partB/eta_mlflow.py alias-check   (prod moved while the :5101 server keeps running)
+prod_alias_before: 1
+prod_alias_moved_to: 2
+running_5101_server_answers: v1
+prod_alias_restored_to: 1

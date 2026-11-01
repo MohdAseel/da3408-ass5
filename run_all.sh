@@ -37,7 +37,7 @@ rm -rf data runlogs mlflow.db mlruns
 mkdir -p runlogs
 python eta_data.py
 python -c "import pandas as pd, eta_data; pd.read_csv('data/eta_fresh.csv')[eta_data.FEATURES].head(200).to_csv('data/eta_sample.csv', index=False)"
-python -c "import platform, os, psutil; print(platform.python_version(), os.cpu_count(), 'CPUs', round(psutil.virtual_memory().total / 2**30, 1), 'GB RAM')"
+python -c "import platform, os, psutil; print(platform.python_version(), len(os.sched_getaffinity(0)), 'usable CPUs', round(psutil.virtual_memory().total / 2**30, 1), 'GB RAM')"
 
 step "tests"
 python -m pytest partA partB -q -p no:cacheprovider

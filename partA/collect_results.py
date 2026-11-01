@@ -3,7 +3,7 @@ and print the A3 tables (markdown) used in REPORT.md.
 
   python partA/collect_results.py            # reads runlogs/*.json written by run_all.sh
 """
-import json, platform, sys
+import json, os, platform, sys
 from pathlib import Path
 
 import psutil
@@ -33,7 +33,9 @@ def machine():
         info = dict(l.split("=", 1) for l in release.read_text().splitlines() if "=" in l)
         os_name = f"{info.get('PRETTY_NAME', '').strip(chr(34))}, kernel {platform.release()}"
     return {"cpu": cpu, "physical_cores": psutil.cpu_count(logical=False),
-            "logical_cpus": psutil.cpu_count(), "ram_gb": round(psutil.virtual_memory().total / 2**30, 1),
+            "logical_cpus": psutil.cpu_count(),
+            "usable_cpus": len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else psutil.cpu_count(),
+            "ram_gb": round(psutil.virtual_memory().total / 2**30, 1),
             "os": os_name, "python": platform.python_version()}
 
 

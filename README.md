@@ -40,6 +40,15 @@ On a new machine, run this once and then update REPORT.md from the new files:
 
 The committed outputs and report numbers come from the machine described in REPORT.md.
 
+## Screenshots
+
+After `run_all.sh`, maximise the terminal and run:
+
+    bash screenshots.sh        # 18 screens; take the screenshot, press Enter for the next
+    bash screenshots.sh 12     # start again from screen 12
+
+Each screen starts the server it needs and shows one result. Screen 10 is taken in a browser (MLflow UI on port 5000), and screen 15 runs the Ray verification for about 3 minutes before it shows anything.
+
 The sections below are the same steps run one at a time.
 
 ## Part A

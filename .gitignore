@@ -11,3 +11,11 @@ venv/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# LaTeX build files (REPORT.tex -> REPORT.pdf)
+REPORT.aux
+REPORT.log
+REPORT.out
+REPORT.fls
+REPORT.fdb_latexmk
+REPORT.synctex.gz

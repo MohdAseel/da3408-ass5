@@ -29,16 +29,16 @@ This takes about 15 minutes and needs ports 8000, 5101 and 5102 free.
   - `partB/shadow_output.txt`
   - `partC/verify_output.txt`
   - `partD/smoke_output.txt`
-- **Report tables:** the A3 tables for REPORT.md are printed and also saved to `runlogs/a3_tables.md`.
+- **Report tables:** the A3 tables for the report are printed and also saved to `runlogs/a3_tables.md`.
 
-On a new machine, run this once and then update REPORT.md from the new files:
+The report is `REPORT.pdf`, built from `REPORT.tex` with `latexmk -pdf REPORT.tex` (needs `sudo apt install texlive-latex-recommended texlive-fonts-recommended latexmk`). On a new machine, run `run_all.sh` once and then update REPORT.tex from the new files:
 
 - the machine section at the top;
 - the A3 tables from `runlogs/a3_tables.md`;
 - the gate and shadow p95 values from the Part B output files;
 - the autoscaling timing from `partC/verify_output.txt`.
 
-The committed outputs and report numbers come from the machine described in REPORT.md.
+The committed outputs and report numbers come from the machine described in REPORT.pdf.
 
 ## Screenshots
 
@@ -56,7 +56,7 @@ The sections below are the same steps run one at a time.
     pytest partA
     uvicorn --app-dir partA eta_app:app --host 127.0.0.1 --port 8000      # ETA_MODEL defaults to data/eta_v1.joblib
 
-The load tests start and stop their own server, pin CPUs, and repeat each run 3 times:
+The load tests start and stop their own server, pin CPUs, and repeat each run 5 times:
 
     python partA/bench.py --workers 1 --out runlogs/bench_w1.json
     python partA/bench.py --workers 1 --concurrency 24 32 --out runlogs/bench_w1_high.json

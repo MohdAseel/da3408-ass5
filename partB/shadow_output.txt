@@ -7,10 +7,10 @@ cand_versions: ['v2']
 mean_abs_diff_min: 9.4845
 pct_diff_gt_10min: 35.0
 max_abs_diff_min: 51.7
-prod_p50_ms: 4.5308
-prod_p95_ms: 5.8377
-cand_p50_ms: 4.413
-cand_p95_ms: 5.6552
+prod_p50_ms: 4.3438
+prod_p95_ms: 7.5244
+cand_p50_ms: 4.3188
+cand_p95_ms: 7.6502
 
 ### python partB/eta_mlflow.py alias-check   (prod moved while the :5101 server keeps running)
 prod_alias_before: 1

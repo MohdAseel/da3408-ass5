@@ -50,7 +50,7 @@ def physical_cores():
 
 
 def choose_cpus(args):
-    if args.no_pin or not hasattr(psutil.Process, "cpu_affinity"):
+    if args.no_pin or not hasattr(os, "sched_setaffinity"):
         return None, None
     if args.server_cpus and args.client_cpus:
         return args.server_cpus, args.client_cpus
@@ -61,22 +61,20 @@ def choose_cpus(args):
     return args.server_cpus or cores[:2], args.client_cpus or cores[2:6]
 
 
-def pin_tree(pid, cpus):
+def pinned(cpus):
+    """Popen preexec_fn that pins the child before it starts. Pinning a running process
+    afterwards only moves its main thread; threads it already has stay unpinned."""
     if not cpus:
-        return
-    proc = psutil.Process(pid)
-    for p in [proc] + proc.children(recursive=True):
-        try:
-            p.cpu_affinity(cpus)
-        except psutil.Error:
-            pass
+        return None
+    return lambda: os.sched_setaffinity(0, cpus)
 
 
 def start_server(workers, port, cpus, model):
     env = {**os.environ, "ETA_MODEL": model}
     cmd = [sys.executable, "-m", "uvicorn", "--app-dir", "partA", "eta_app:app",
            "--host", "127.0.0.1", "--port", str(port), "--workers", str(workers), "--no-access-log"]
-    srv = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    srv = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                           preexec_fn=pinned(cpus))
     deadline = time.time() + 60
     while time.time() < deadline:
         try:
@@ -88,7 +86,6 @@ def start_server(workers, port, cpus, model):
         stop_server(srv)
         raise RuntimeError("server did not start")
     time.sleep(2 if workers > 1 else 0.5)          # let every worker finish importing
-    pin_tree(srv.pid, cpus)
     return srv
 
 
@@ -115,11 +112,9 @@ def load_test(url, conc, duration, batch, cpus, clients=1):
             cmd = [sys.executable, "load_test.py", "--url", url, "--data", "data/eta_sample.csv",
                    "--concurrency", *map(str, conc), "--duration", str(duration),
                    "--batch", str(batch), "--out", out]
-            procs.append(subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.DEVNULL))
+            procs.append(subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.DEVNULL,
+                                          preexec_fn=pinned(shares[i])))
             outs.append(out)
-        time.sleep(0.2)
-        for p, share in zip(procs, shares):
-            pin_tree(p.pid, share)
         if any(p.wait() != 0 for p in procs):
             raise RuntimeError("load_test.py failed")
         results = [json.load(open(o)) for o in outs]
@@ -156,7 +151,7 @@ if __name__ == "__main__":
     ap.add_argument("--concurrency", type=int, nargs="+", default=[1, 2, 4, 8, 16])
     ap.add_argument("--duration", type=float, default=4)
     ap.add_argument("--batch", type=int, default=1)
-    ap.add_argument("--repeats", type=int, default=3)
+    ap.add_argument("--repeats", type=int, default=5)
     ap.add_argument("--clients", type=int, default=1, help="parallel load_test.py processes")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--model", default="data/eta_v1.joblib")

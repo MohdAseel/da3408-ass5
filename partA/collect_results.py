@@ -1,5 +1,5 @@
 """collect_results.py -- merge the bench.py runs into partA/loadtest_results.json
-and print the A3 tables (markdown) used in REPORT.md.
+and print the A3 tables (markdown) used in the report.
 
   python partA/collect_results.py            # reads runlogs/*.json written by run_all.sh
 """

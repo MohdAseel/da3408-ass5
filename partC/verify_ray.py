@@ -123,7 +123,7 @@ def main():
     # (e) X-Beta: 1 forces the candidate, using 50 customers that are on prod at weight 0.5
     prod_customers = [c for c in ids if after[c] == "v1"][:50]
     forced = [call(c, beta=True) for c in prod_customers]
-    plain = [call(c)["arm"] for c in prod_customers[:5]]
+    plain = [call(c)["arm"] for c in prod_customers]
     print(f"\n(e) 50 prod customers with X-Beta: 1 -> arms {sorted(set(b['arm'] for b in forced))}, "
           f"versions {sorted(set(b['model_version'] for b in forced))}; same customers without header -> {sorted(set(plain))}")
     check(len(forced) == 50 and all(b["arm"] == "v2" for b in forced), "(e) header override routes 50/50 to v2")

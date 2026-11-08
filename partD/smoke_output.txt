@@ -7,7 +7,7 @@ PASS  sanity: more traffic not shorter   traffic_index [0.0, 0.25, 0.5, 0.75, 1.
 PASS  sanity: more stops not shorter     n_stops [1, 5, 10, 20, 40] -> [54.9, 72.2, 93.8, 137.1, 223.6]
 PASS  invalid input -> 422               status=422
 PASS  infeasible delivery -> 422         status=422
-PASS  latency p95 single row             p95=3.4 ms over 100 requests (max 80.0)
+PASS  latency p95 single row             p95=3.2 ms over 100 requests (max 80.0)
 
 8/9 checks passed -> NO-GO
 exit code: 1
@@ -21,7 +21,7 @@ PASS  sanity: more traffic not shorter   traffic_index [0.0, 0.25, 0.5, 0.75, 1.
 PASS  sanity: more stops not shorter     n_stops [1, 5, 10, 20, 40] -> [58.5, 73.6, 97.9, 136.9, 148.2]
 PASS  invalid input -> 422               status=422
 PASS  infeasible delivery -> 422         status=422
-PASS  latency p95 single row             p95=2.9 ms over 100 requests (max 80.0)
+PASS  latency p95 single row             p95=3.2 ms over 100 requests (max 80.0)
 
 9/9 checks passed -> GO
 exit code: 0
@@ -35,7 +35,7 @@ PASS  sanity: more traffic not shorter   traffic_index [0.0, 0.25, 0.5, 0.75, 1.
 PASS  sanity: more stops not shorter     n_stops [1, 5, 10, 20, 40] -> [54.9, 72.2, 93.8, 137.1, 223.6]
 PASS  invalid input -> 422               status=422
 PASS  infeasible delivery -> 422         status=422
-PASS  latency p95 single row             p95=3.0 ms over 100 requests (max 80.0)
+PASS  latency p95 single row             p95=3.9 ms over 100 requests (max 80.0)
 
 6/9 checks passed -> NO-GO
 exit code: 1
@@ -49,7 +49,7 @@ PASS  sanity: more traffic not shorter   traffic_index [0.0, 0.25, 0.5, 0.75, 1.
 PASS  sanity: more stops not shorter     n_stops [1, 5, 10, 20, 40] -> [54.9, 72.2, 93.8, 137.1, 223.6]
 PASS  invalid input -> 422               status=422
 PASS  infeasible delivery -> 422         status=422
-FAIL  latency p95 single row             p95=3.1 ms over 100 requests (max 1.0)
+FAIL  latency p95 single row             p95=5.0 ms over 100 requests (max 1.0)
 
 7/9 checks passed -> NO-GO
 exit code: 1

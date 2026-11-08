@@ -9,7 +9,7 @@ prod:
   mae: 11.9553
   mae_rush: 19.6799
   mae_rain: 11.6227
-  p95_ms: 2.1596
+  p95_ms: 1.9065
   n_rows: 2000
   n_rush: 571
   n_rain: 994
@@ -17,7 +17,7 @@ candidate:
   mae: 6.1049
   mae_rush: 8.5795
   mae_rain: 6.2853
-  p95_ms: 2.3007
+  p95_ms: 1.8391
   n_rows: 2000
   n_rush: 571
   n_rain: 994
@@ -27,7 +27,7 @@ criteria:
     threshold: 0.03
     pass: True
   p95_ms:
-    value: 2.3007
+    value: 1.8391
     threshold: 10.0
     pass: True
   rush_slice_rel_regression:
@@ -51,7 +51,7 @@ prod:
   mae: 11.9553
   mae_rush: 19.6799
   mae_rain: 11.6227
-  p95_ms: 2.2965
+  p95_ms: 1.8664
   n_rows: 2000
   n_rush: 571
   n_rain: 994
@@ -59,7 +59,7 @@ candidate:
   mae: 6.1049
   mae_rush: 8.5795
   mae_rain: 6.2853
-  p95_ms: 2.2114
+  p95_ms: 1.7882
   n_rows: 2000
   n_rush: 571
   n_rain: 994
@@ -69,7 +69,7 @@ criteria:
     threshold: 0.6
     pass: False
   p95_ms:
-    value: 2.2114
+    value: 1.7882
     threshold: 10.0
     pass: True
   rush_slice_rel_regression:

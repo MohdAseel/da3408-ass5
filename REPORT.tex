@@ -1,0 +1,266 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hyphens,obeyspaces,spaces]{url}
+\usepackage[hidelinks,pdftitle={Module 4 Assignment 5: SwiftParcel ETA service},pdfauthor={Mohammed Aseel}]{hyperref}
+
+% compact lists
+\let\olditemize\itemize
+\renewcommand{\itemize}{\olditemize\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\urlstyle{tt}
+
+\title{\vspace{-1.5em}Module 4 Assignment 5: SwiftParcel ETA service}
+\author{Mohammed Aseel (DA24B014)}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\section*{Machine}
+
+Intel Core i7-13700H laptop (14 cores: 6 performance + 8 efficiency, 20 threads), 14.8\,GB RAM, Ubuntu 26.04.1
+(bare metal), Python 3.14.4. The load generator and the servers ran on the same machine. No code from the lecture
+notebooks was reused.
+
+% ============================================================
+\section*{Part A}
+
+\subsection*{A3.1 Load test (v1, one uvicorn worker)}
+
+\path{load_test.py} with batch 1 and 4\,s per level. The server was pinned to two cores and the load generator to
+four other cores (\path{partA/bench.py}); each number is the median of 5 runs. The rows for 24 and 32 are extra.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+concurrency & rps & p50 ms & p95 ms & p99 ms & errors & $N/X$ ms \\
+\midrule
+1  & 349.2 & 2.5  & 4.6  & 5.0  & 0 & 2.9 \\
+2  & 685.2 & 2.8  & 3.6  & 4.7  & 0 & 2.9 \\
+4  & 677.2 & 5.7  & 8.7  & 10.7 & 0 & 5.9 \\
+8  & 683.8 & 11.2 & 16.7 & 21.1 & 0 & 11.7 \\
+16 & 701.8 & 22.2 & 31.3 & 36.0 & 0 & 22.8 \\
+\midrule
+24 & 711.5 & 33.2 & 45.0 & 51.7 & 0 & 33.7 \\
+32 & 719.5 & 43.6 & 58.2 & 66.2 & 0 & 44.5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{A3.2 Saturation and capacity}
+
+The test is closed-loop, so Little's law $N = X \cdot W$ applies. The $N/X$ column matches the measured p50 at every
+level (e.g.\ 22.8 vs 22.2\,ms at $c = 16$). The maximum throughput is $X_{\max} \approx 720$\,rps and an unloaded
+request takes $W_0 \approx 2.5$\,ms, so the knee is at $N^* = X_{\max} W_0 \approx 1.8$. In the data, throughput
+reaches 685\,rps at $c = 2$ and stays between 677 and 720\,rps after that while latency grows linearly with $N$, so
+the service saturates at about $c = 2$.
+
+Capacity under p95 $\le$ 80\,ms: p95 stays under 80\,ms at every level tested, including $c = 32$ (58\,ms), so the SLO
+never binds and the capacity is the throughput ceiling, about \textbf{700\,rps} for one worker.
+
+\subsection*{A3.3 Batch 1 vs batch 100 (concurrency 1)}
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+batch & ms per request & ms per row \\
+\midrule
+1   & 3.69 & 3.69 \\
+100 & 4.28 & 0.043 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A row costs about 86 times less in a batch of 100. Almost all of a single-row request is fixed overhead (TCP round
+trip, HTTP parsing, validation and routing, building the DataFrame, sklearn's input checks, serialising the reply).
+The 99 extra rows add only 0.60\,ms, about 6\,$\mu$s per row, because \path{predict} is vectorised. (These two runs
+were made back to back; single-client throughput varies between runs on this laptop, which is why batch 1 here is
+slower than $c = 1$ in the first table.)
+
+\subsection*{A3.4 Change: \texttt{uvicorn -{}-workers 2}}
+
+One worker is a single Python process, so the GIL limits it to about one core even though the server had two. A
+second worker process uses the second core.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+concurrency & 1 worker rps & 2 workers rps & 2 workers p95 ms \\
+\midrule
+1  & 349.2 & 350.8  & 4.3 \\
+2  & 685.2 & 679.5  & 3.7 \\
+4  & 677.2 & 1059.2 & 5.6 \\
+8  & 683.8 & 1230.2 & 9.3 \\
+16 & 701.8 & 1281.0 & 19.4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Peak throughput went from 702 to 1281\,rps, \textbf{1.83$\times$}: close to double, but not quite. It only helps once
+requests queue (no change at $c \le 2$), and p95 at $c = 16$ dropped from 31 to 19\,ms. Two separate load generators
+gave the same totals (about 700 and 1295\,rps), so the client was not the limit; the likely reason for falling short
+of 2$\times$ is that the CPU's turbo clock is lower with two busy cores than with one.
+
+\subsection*{A3.5 Why p95/p99 and not the mean}
+
+The mean hides the tail: at $c = 16$ the median was 22\,ms but 1\,\% of requests took 36\,ms or more, and those slow
+requests are the ones users notice and that trigger upstream timeouts. Percentiles also map directly onto an SLO
+(``95\,\% under 80\,ms''), and since one page makes several calls, users hit the p99 far more often than 1\,\% of the
+time.
+
+% ============================================================
+\section*{Part B}
+
+\subsection*{B1 Registry}
+
+Both bundles are logged as a custom pyfunc with a signature, an input example and pinned \path{pip_requirements},
+in a SQLite tracking store.
+
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+version & alias & model \\
+\midrule
+1 & prod      & v1 (Ridge) \\
+2 & candidate & v2 (GradientBoosting) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{B2 Promotion gate}
+
+Evaluated on \path{make_data(2000, seed=99)}; p95 over 200 single-row predictions. I read
+\path{max_slice_regression} as relative to prod (0.05 = 5\,\% worse), like \path{min_rel_gain}.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & prod (v1) & candidate (v2) \\
+\midrule
+MAE (min)           & 11.96 & 6.10 \\
+MAE rush hour       & 19.68 & 8.58 \\
+MAE rain            & 11.62 & 6.29 \\
+single-row p95 (ms) & 1.9   & 1.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+  \item Default thresholds: \mbox{\texttt{promote = True}}. All four criteria pass (MAE gain 48.9\,\%, rush slice
+    $-56$\,\%, rain slice $-46$\,\%, p95 1.8\,ms).
+  \item \path{min_rel_gain=0.60}: \mbox{\texttt{promote = False}}. Only the MAE gain (48.9\,\%) fails.
+\end{itemize}
+
+Full output in \path{partB/gate_output.txt}.
+
+\subsection*{B3 Shadow comparison}
+
+200 rows of \path{eta_fresh.csv}, one per request, sent to both \path{mlflow models serve} servers:
+(i) mean absolute difference \textbf{9.48\,min}, (ii) \textbf{35.0\,\%} of requests differ by more than 10\,min,
+(iii) p95 latency \textbf{7.5\,ms} (prod) and \textbf{7.7\,ms} (candidate).
+
+I would promote v2, but through a sticky 10\,\% canary rather than by flipping the alias. The disagreement is mostly
+v1 being wrong: v2 has about half of v1's MAE overall and on both slices, the same latency, and v1 even predicts
+negative ETAs for short trips (Part D). Still, an ETA that moves by more than 10 minutes for a third of requests is a
+visible change, so it should be confirmed on live traffic first. Moving an alias does not change a running server
+because \path{models:/eta-model@prod} is resolved to a version once at startup and that model stays in memory; with the
+5101 server running I moved \path{prod} to version 2 and it still answered \path{v1}. To pick up the new version
+without dropping requests, either (1) start a new server on the new version, smoke-test it, move traffic to it and let
+the old one drain before stopping it (blue-green or rolling), or (2) have a background thread poll the alias and, when
+it changes, load the new model fully and swap the reference in one step, so in-flight requests finish on the old one.
+
+% ============================================================
+\section*{Part C}
+
+\subsection*{C2 Verification (\texttt{partC/verify\_output.txt}, Ray with 2 CPUs)}
+
+\begin{itemize}
+  \item (a) 1000 customers at weight 0.2: 20.3\,\% on the candidate.
+  \item (b) 200 customers called again: 0 changed arm.
+  \item (c) After redeploying the same app (all replicas new): 0 of 200 changed arm.
+  \item (d) Weight 0.2 $\to$ 0.5: 50.5\,\% on the candidate, 302 moved v1 $\to$ v2, 0 moved back.
+  \item (e) \path{X-Beta: 1} sent all 50 of 50 prod customers to v2; without the header they stayed on v1.
+\end{itemize}
+
+\subsection*{C3 Short answers}
+
+\textbf{1. Why not \texttt{hash()}.} Python salts \path{hash()} of strings with a random seed per process, so the same
+\path{customer_id} lands in a different bucket in each router replica and after every restart, which breaks
+stickiness. In six fresh interpreters \texttt{hash(\textquotesingle cust-00001\textquotesingle) \% 100} gave 22, 90, 48, 99, 22
+and 48. A stable hash
+such as SHA-256 gives the same bucket everywhere.
+
+\textbf{2. Why stickiness matters.} For the product, a customer refreshing the app should not see the ETA jump between
+models, which differ by more than 10 minutes on 35\,\% of requests. For the analysis, outcomes such as complaints and
+cancellations are measured per customer, so each customer must see only one arm; mixing them dilutes the effect and
+makes a customer's requests non-independent.
+
+\textbf{3. Autoscaling parameters.} A model call takes about 3.5\,ms, so \path{target_ongoing_requests=2} keeps
+queueing per replica to a few milliseconds, far below the 80\,ms SLO. \path{upscale_delay_s=10} reacts to sustained
+load but not to short bursts (in a test with heavy load the candidate went from 1 to 3 replicas in about 25\,s), and
+\path{downscale_delay_s=120} stops replicas from flapping when traffic goes up and down. \path{max_replicas=3} keeps the
+whole app within 2 CPUs (0.25 CPU per replica, 1.5 CPU at maximum), and \path{min_replicas=1} keeps the canary warm.
+
+% ============================================================
+\section*{Part D}
+
+\subsection*{D1 Smoke test}
+
+\path{smoke_eta.py} runs 9 checks: health and version, a valid batch, a plausible range ($0 <$ ETA $\le 1440$\,min),
+three sanity checks (longer distance, more traffic and more stops must not shorten the ETA), 422 for out-of-range
+input, 422 for an infeasible delivery, and single-row p95. Results against the Part A server:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+server & \path{--expect-version} & result \\
+\midrule
+v2 & v2 & 9/9, exit 0 \\
+v1 & v1 & 8/9, exit 1: v1 predicts $-11.2$\,min for a 1\,km, 1-stop delivery \\
+v1 & v2 & 6/9, exit 1 \\
+v1 & v1, \path{--max-p95-ms 1} & 7/9, exit 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{D2 Abort criteria for a 10\,\% canary of v2}
+
+\begin{center}
+\begin{tabular}{r>{\raggedright}p{4.2cm}>{\raggedright}p{4.4cm}>{\raggedright\arraybackslash}p{5.3cm}}
+\toprule
+\# & metric & abort if & window \\
+\midrule
+1 & 5xx rate on the v2 arm & $>$ 1\,\%, or $>$ 2$\times$ the v1 rate & rolling 5\,min, at least 200 v2 requests \\
+\addlinespace
+2 & p95 latency of the v2 arm & $>$ 80\,ms, or $>$ 1.5$\times$ v1's p95 & 5 consecutive 1-min windows \\
+\addlinespace
+3 & share of v2 predictions $\le 0$ or $>$ 600\,min & $>$ 0.1\,\% & rolling 15\,min \\
+\addlinespace
+4 & MAE on completed deliveries, overall and rush hour & v2 more than 5\,\% worse than v1 & rolling 24\,h, at least
+  300 deliveries per arm \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================
+\section*{Not tested}
+
+\begin{itemize}
+  \item Only Python 3.14 on Ubuntu 26.04; not tested with Python 3.10--3.13 or on other systems.
+  \item The MLflow servers ran with \path{--env-manager local}; the pinned requirements were never installed into a
+    fresh environment.
+  \item The MLflow and Ray servers were not load-tested with \path{load_test.py}.
+  \item Ray's fractional CPUs are reservations; actual CPU use per replica was not measured, and only a single node
+    was used.
+  \item The smoke test was only run against the Part A server.
+  \item The abort criteria are a proposal; no monitoring was set up.
+\end{itemize}
+
+\end{document}

@@ -18,7 +18,7 @@ PASS (b) 200 customers keep their arm on a second call
   EtaModel_prod        HEALTHY  replicas={'RUNNING': 2}
   EtaModel_candidate   HEALTHY  replicas={'RUNNING': 1}
   Router               HEALTHY  replicas={'RUNNING': 1}
-(c) model replicas before: ['479gk6mt', 'bhj5zxup', 'cce7fkh8']; after: ['5x2turyw', 'py4lfpow', 'z0qxa3bi']
+(c) model replicas before: ['bkno0oby', 'obbh3ec0', 'yx4xddti']; after: ['ahokubb9', 'kmjnfk1s', 'mfdj7hyp']
 (c) after redeploy: 0 of 200 changed arm
 PASS (c) redeploy really started new replica processes
 PASS (c) 200 customers keep their arm after redeploying
@@ -37,12 +37,12 @@ PASS (e) override is per request; without the header they stay on v1
 
 ALL CHECKS PASSED
 
-note: hash('cust-00001') % 100 in six fresh interpreters -> [15, 70, 97, 41, 43, 82] (on v2 at weight 0.2 if < 20: [True, False, False, False, False, False]); sha256 bucket('cust-00001') = 0.4624 in every process
+note: hash('cust-00001') % 100 in six fresh interpreters -> [22, 90, 48, 99, 22, 48] (on v2 at weight 0.2 if < 20: [False, False, False, False, False, False]); sha256 bucket('cust-00001') = 0.4624 in every process
 
 [autoscale demo] weight=1.0, extra_work_ms=50, 16 concurrent clients for 60s
   t=  0.0s candidate replicas={'RUNNING': 1}
   t=  5.0s candidate replicas={'RUNNING': 1}
-  t= 10.1s candidate replicas={'RUNNING': 1}
+  t= 10.0s candidate replicas={'RUNNING': 1}
   t= 15.1s candidate replicas={'RUNNING': 1}
   t= 20.1s candidate replicas={'RUNNING': 1}
   t= 25.1s candidate replicas={'RUNNING': 3}
@@ -50,7 +50,7 @@ note: hash('cust-00001') % 100 in six fresh interpreters -> [15, 70, 97, 41, 43,
   t= 35.2s candidate replicas={'RUNNING': 3}
   t= 40.2s candidate replicas={'RUNNING': 3}
   t= 45.2s candidate replicas={'RUNNING': 3}
-  t= 50.2s candidate replicas={'RUNNING': 3}
+  t= 50.3s candidate replicas={'RUNNING': 3}
   t= 55.3s candidate replicas={'RUNNING': 3}
   after load: candidate replicas={'RUNNING': 3} (scale-down waits downscale_delay_s=120)
 [33m(raylet)[0m Task ServeController.graceful_shutdown failed. There are infinite retries remaining, so the task will be retried. Error: The actor is dead because it was killed by `ray.kill`.

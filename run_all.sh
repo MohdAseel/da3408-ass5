@@ -6,7 +6,7 @@
 # Recreates data/, mlflow.db, mlruns/ and runlogs/ from scratch, then writes
 #   partA/loadtest_results.json, partB/gate_output.txt, partB/shadow_output.txt,
 #   partC/verify_output.txt, partD/smoke_output.txt
-# and prints the A3 tables for REPORT.md (also saved in runlogs/a3_tables.md).
+# and prints the A3 tables for the report (also saved in runlogs/a3_tables.md).
 set -euo pipefail
 cd "$(dirname "$0")"
 
